@@ -1,0 +1,36 @@
+# Default Configuration
+
+# Data
+data:
+  img_size: 672
+  batch_size: 8
+  workers: 4
+  img_dir: "d:/srinithi/prototype/dataset/RENAMED_COMBINED_ANNOTATABLE"
+  ann_file: "d:/srinithi/prototype/dataset/annotations.json"
+
+# Training
+epochs: 50
+device: "cuda"
+seed: 42
+
+# Optimizer
+optimizer:
+  type: AdamW
+  lr: 1e-4
+  weight_decay: 1e-4
+
+# Student Model
+student:
+  model: yolov8n.pt
+  feature_layer: model.4 # Hook backbone output (P3) ~48x48 to match DINO
+
+# Teacher Model
+teacher:
+  model: vit_large_patch14_dinov2
+  freeze: true
+
+# Logging
+logging:
+  project: "yolo-dino-distill"
+  name: "experiment_1"
+  save_dir: "runs/"
